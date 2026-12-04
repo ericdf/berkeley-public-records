@@ -1,0 +1,24 @@
+{
+  "id": "bcc-2026-12-01-regular-captions",
+  "layer": "L0",
+  "doc_type": "council_captions",
+  "body": "Berkeley City Council",
+  "meeting_date": "2026-12-01",
+  "meeting_label": "Regular",
+  "publisher": "City of Berkeley — City Clerk Department",
+  "title": "BCC 2026-12-01 Regular Captioning",
+  "document_date": "2026-12-01",
+  "approved_by": "ericdf",
+  "file": "L0/council-captions/bcc-2026-12-01-regular-captions.pdf",
+  "sha256": "fef2fa87aeb6a94cc2f9145e908062e67934b487f2197238da61858202c02c45",
+  "bytes": 4222557,
+  "source_url": null,
+  "source_note": "Caption transcript emailed by the City of Berkeley City Clerk Department (City Clerk <clerk@berkeleyca.gov>); received 2026-12-03.",
+  "retrieved": "2026-12-03",
+  "archived": "2026-12-04",
+  "wayback_url": null,
+  "notices": [
+    "This information provided by Zoom. The City of Berkeley cannot certify the following text since we did not create it."
+  ],
+  "contributed_by": "ericdf"
+}
