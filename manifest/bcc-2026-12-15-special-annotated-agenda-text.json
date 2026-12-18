@@ -1,0 +1,23 @@
+{
+  "id": "bcc-2026-12-15-special-annotated-agenda-text",
+  "layer": "L1",
+  "doc_type": "annotated_agenda_text",
+  "body": "Berkeley City Council",
+  "meeting_date": "2026-12-15",
+  "meeting_label": "special",
+  "title": "Annotated Agenda — Berkeley City Council special meeting, 2026-12-15",
+  "file": "L1/annotated-agendas/bcc-2026-12-15-special-annotated-agenda-text.txt",
+  "sha256": "f504a7b8473a5c67e45d9f1160814ceedbab2dac5ba09f7b1a91575058b47408",
+  "bytes": 6703,
+  "derived_from": {
+    "id": "bcc-2026-12-15-special-annotated-agenda",
+    "sha256": "5da4270b0168305fcb54658960fc25e8ca5c9b2faafcd1cd324213ca00135102"
+  },
+  "extraction": {
+    "tool": "pdftotext version 24.02.0",
+    "command": "pdftotext -layout <L0> <L1>"
+  },
+  "notices": [],
+  "contributed_by": "ericdf",
+  "archived": "2026-12-18"
+}
