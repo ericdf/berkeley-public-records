@@ -1,0 +1,88 @@
+name: transcript search site
+# Builds the transcript search site (tools/transcript_search/) from main, checks it, and deploys
+# it to this repository's GitHub Pages. A push to main that passes every check deploys with no
+# manual step: the maintainer authorized unattended deployment on 2026-12-21. A failed build or
+# check deploys nothing, and Pages keeps serving the last good site. Pull requests build and
+# check only. The daily run catches pushes made with a token that does not start workflows.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: search-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://ericdf.github.io/berkeley-public-records/
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          sparse-checkout: |
+            manifest
+            catalog
+            registry
+            tools
+            tests
+            L1/council-captions
+            L3/council-captions
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -p 'test_transcript_search.py' -v
+      - name: Fetch the live site's manifest
+        run: curl -fsS "${SITE_URL}manifest.json" -o "$RUNNER_TEMP/live-manifest.json" || echo "no live site yet"
+      - name: Build
+        run: python3 tools/build_transcript_search.py "$RUNNER_TEMP/site" --report "$RUNNER_TEMP/report.json" --live-manifest "$RUNNER_TEMP/live-manifest.json"
+      - name: Check
+        run: python3 tools/check_transcript_search.py "$RUNNER_TEMP/site" --live-manifest "$RUNNER_TEMP/live-manifest.json"
+      - name: Build again and compare (the build must be reproducible)
+        run: |
+          python3 tools/build_transcript_search.py "$RUNNER_TEMP/site2"
+          diff -r "$RUNNER_TEMP/site" "$RUNNER_TEMP/site2"
+      - id: compare
+        name: Compare with the live site
+        run: |
+          new=$(python3 -c "import json; print(json.load(open('$RUNNER_TEMP/site/manifest.json'))['build'])")
+          old=$(python3 -c "import json; print(json.load(open('$RUNNER_TEMP/live-manifest.json'))['build'])" 2>/dev/null || echo none)
+          echo "live build: $old; this build: $new"
+          if [ "$new" = "$old" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Review artifact (coverage, warnings, sizes, changes)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: search-review
+          path: ${{ runner.temp }}/report.json
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && (needs.build.outputs.changed == 'true' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: search-pages-deploy
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
