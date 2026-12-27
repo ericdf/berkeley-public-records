@@ -27,6 +27,9 @@ supersedes which, where each kind comes from, and where its bytes are stored.
 - **One automated writer.** The daily intake job (README, "The daily intake job") commits annotated
   agendas and Clerk-emailed caption transcripts to `main` on the maintainer's standing authority.
   That authority is the job's alone; it does not extend to you.
+- **Merging to `main` publishes the transcript search.** The search site deploys from `main`
+  automatically once its checks pass (README, "Transcript search"). A change to
+  `tools/transcript_search/` or to its workflow is a pull request the maintainer merges.
 - **Policy changes go to the maintainer.** Changes to README.md, this file, or
   INFORMATION_ARCHITECTURE.md are a pull request the maintainer merges, whoever you run for.
 - **This repository is the only way in.** Never email documents or send them anywhere else.

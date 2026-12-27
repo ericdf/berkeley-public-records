@@ -605,6 +605,33 @@ maintainer that records the reason in the manifest entry, which is kept.
 
 ---
 
+## Transcript search
+
+The archive publishes one site: a search of its caption transcripts, at
+<https://ericdf.github.io/berkeley-public-records/>. A reader can find a passage, read it in
+context and link to its exact lines without a GitHub account. The site holds no analysis: it is
+an index of the L1 caption text, the manifest's metadata for each transcript, and links to the
+archived documents, built mechanically from the archive at one commit.
+
+- **What it covers.** Every L1 entry with `doc_type` `council_captions_text`, except withdrawn
+  ones. Its coverage page lists them; a meeting with no transcript in the archive cannot be found.
+  L3 structure is shown, with its notice, only where its `l1_sha256` matches the text.
+- **How it updates.** `.github/workflows/search-pages.yml` builds the site from every push to
+  `main` (and daily), checks it, and deploys it to GitHub Pages with no manual step, as the
+  maintainer authorized on 2026-12-21. Merging to `main` is therefore publishing the search too.
+  A build that fails any check deploys nothing, and the last good site stays up. The checks:
+  the November 17, 2026 ferry passage is found at cue 1692, lines 9525–9529; every eligible
+  transcript is indexed and none the live site holds is lost unless withdrawn; the browser's
+  tokenizer counts the same words as the build; the search returns exactly what an exhaustive
+  reference search finds for a fixed set of queries; and a second build is byte-identical.
+- **Withdrawal.** A withdrawn transcript leaves the search at the next build.
+- **Code.** `tools/transcript_search/` (the build, the search rules, the page),
+  `tools/build_transcript_search.py`, `tools/check_transcript_search.py` and
+  `tests/test_transcript_search.py`. The search rules are implemented twice, in Python for the
+  build and the reference and in JavaScript for the browser, and the checks hold them equal.
+- **Reading is not recorded** by the site: searches run in the reader's browser and are sent
+  nowhere. GitHub, which hosts it, can see which index files a browser downloads.
+
 ## Using the archive
 
 The archive controls what enters it. It does not and cannot control how anyone uses its records.

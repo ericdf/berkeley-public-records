@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coverage · Search meeting transcripts</title>
+<link rel="stylesheet" href="search.css">
+</head>
+<body>
+<header class="site">
+  <p class="kicker"><a href="./">Search meeting transcripts</a></p>
+  <h1>What the search covers</h1>
+  <p class="lede">{{COUNT}} caption transcripts, {{FIRST}} to {{LAST}}, from archive revision <a href="https://github.com/ericdf/berkeley-public-records/tree/{{COMMIT}}">{{COMMIT_SHORT}}</a>.</p>
+</header>
+<main>
+<p>These are the caption transcripts the <a href="https://github.com/ericdf/berkeley-public-records">Berkeley public records archive</a> holds. A meeting missing from this list has no transcript in the archive, so search cannot find what was said there. The City does not certify caption text; the annotated agenda and the adopted minutes are the official record of what the Council decided.</p>
+<p>Without JavaScript, open a transcript's archived text and use your browser's Find command (Ctrl+F, or ⌘F on a Mac).</p>
+<table>
+<thead><tr><th scope="col">Date</th><th scope="col">Public body</th><th scope="col">Meeting</th><th scope="col">Words</th><th scope="col">Text</th></tr></thead>
+<tbody>
+{{ROWS}}
+</tbody>
+</table>
+<h2>Left out</h2>
+<ul>{{EXCLUDED}}</ul>
+</main>
+<footer class="site"><p>Transcript text and this index are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</p></footer>
+</body>
+</html>

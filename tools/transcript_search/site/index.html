@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Berkeley meeting transcripts</title>
+<meta name="description" content="Search the caption transcripts of Berkeley City Council meetings held in the Berkeley public records archive.">
+<link rel="stylesheet" href="search.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+<header class="site">
+  <p class="kicker"><a href="https://github.com/ericdf/berkeley-public-records">Berkeley public records archive</a></p>
+  <h1>Search meeting transcripts</h1>
+  <p class="lede">Find what was said at a Berkeley City Council meeting, read it in context, and link to the exact lines.</p>
+</header>
+
+<main>
+<form id="search" role="search" novalidate>
+  <div class="row">
+    <label for="q">Words or phrase</label>
+    <div class="qline">
+      <input id="q" name="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="q-help">
+      <button type="submit">Search</button>
+    </div>
+    <p id="q-help" class="help">Put words in quotation marks to find them side by side, in that order. Example: <a id="example" href="#q=%22including%20dredging%22">"including dredging"</a></p>
+  </div>
+  <details id="filters">
+    <summary>Dates and public bodies <span id="filter-summary"></span></summary>
+    <div class="filters">
+      <div class="dates">
+        <div><label for="from">From</label><input id="from" name="from" type="date"></div>
+        <div><label for="to">Through</label><input id="to" name="to" type="date"></div>
+      </div>
+      <fieldset id="bodies"><legend>Public body</legend></fieldset>
+      <div class="sort">
+        <label for="sort">Order</label>
+        <select id="sort" name="sort">
+          <option value="rel">Best match first</option>
+          <option value="new">Newest meeting first</option>
+          <option value="old">Oldest meeting first</option>
+        </select>
+      </div>
+      <button type="button" id="reset" class="secondary">Reset search and filters</button>
+    </div>
+  </details>
+  <p id="form-error" class="error" role="alert" hidden></p>
+</form>
+
+<p id="coverage" class="coverage">Loading the index…</p>
+
+<section id="results" tabindex="-1" aria-labelledby="status">
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div id="notice" class="notice" hidden>
+    <p><strong>Captions are not the official record.</strong> They are produced by Zoom or a realtime reporter, can contain errors, and the City does not certify them. Speaker labels are printed by the captioning and may be wrong. The annotated agenda and the adopted minutes are the official record of what the Council decided.</p>
+  </div>
+  <div id="list"></div>
+  <div id="more"></div>
+</section>
+
+<noscript>
+  <section class="noscript">
+    <h2>Search needs JavaScript</h2>
+    <p>Without it, open the <a href="coverage.html">list of transcripts</a>, open a meeting's archived text, and use your browser's Find command (Ctrl+F, or ⌘F on a Mac) to look for a word.</p>
+  </section>
+</noscript>
+
+<section class="about" aria-labelledby="about-h">
+  <h2 id="about-h">How search works</h2>
+  <ul>
+    <li>Every word you type must appear in the same passage of up to 80 words. Capital letters and curly quotes do not matter. Accents do.</li>
+    <li>Words in quotation marks must appear side by side, in that order. A quoted phrase can run across a line break or from one caption to the next by the same speaker, but never across a change of speaker.</li>
+    <li>Words are matched exactly: <em>dredge</em> does not find <em>dredging</em>. Numbers are words: search <em>139 million</em>. A number written with a comma, such as <em>25,000</em>, is searched as the phrase "25 000".</li>
+    <li>Captions misspell names and mishear words. If a search finds nothing, try another spelling, or remove the quotation marks.</li>
+    <li>Not every meeting has a transcript in the archive. The <a href="coverage.html">coverage page</a> lists every transcript searched.</li>
+    <li>The search runs in your browser. Your words are not sent to a search service or recorded, but GitHub, which hosts this site, can see which index files your browser downloads.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site">
+  <p>Built from the <a href="https://github.com/ericdf/berkeley-public-records">Berkeley public records archive</a>. Transcript text and this index are public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>). <a href="coverage.html">Coverage</a>.</p>
+</footer>
+<script src="search-core.js"></script>
+<script src="search.js"></script>
+</body>
+</html>
